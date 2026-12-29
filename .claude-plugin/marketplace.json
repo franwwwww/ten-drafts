@@ -1,0 +1,14 @@
+{
+  "name": "ten-drafts",
+  "description": "Claude skill that designs websites in four steps: ten gray wireframes with different structures, a choice you can mix, then style, then the build. Includes a board to pick from and a checker.",
+  "owner": {
+    "name": "franwwwww"
+  },
+  "plugins": [
+    {
+      "name": "ten-drafts",
+      "source": "./",
+      "description": "Claude skill that designs websites in four steps: ten gray wireframes with different structures, a choice you can mix, then style, then the build. Includes a board to pick from and a checker."
+    }
+  ]
+}

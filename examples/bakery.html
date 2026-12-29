@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten drafts for Nightloaf, an invented bakery</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { font: 15px/1.45 system-ui, sans-serif; background: #e4e4e4; color: #1a1a1a; padding: 24px 24px 130px }
+  h2 { font-size: 16px } button, input { font: inherit }
+  #board { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; margin-top: 20px }
+  .card { background: #fff; border: 2px solid #c8c8c8; padding: 12px }
+  .card.on { border-color: #1a1a1a }
+  .card header { display: flex; justify-content: space-between; gap: 8px; align-items: center }
+  .card p.why { color: #555; margin: 4px 0 10px }
+  .card input { width: 100%; margin-top: 10px; padding: 8px; border: 1px solid #8a8a8a; background: #fff }
+  .card button, #bar button { padding: 6px 12px; border: 1px solid #1a1a1a; background: #fff; cursor: pointer }
+  .card.on button.pick, #bar button { background: #1a1a1a; color: #fff }
+  :focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px }
+  #bar { position: fixed; inset: auto 0 0 0; background: #fff; border-top: 2px solid #1a1a1a; padding: 12px 24px; display: flex; gap: 12px; align-items: center }
+  #out { flex: 1; min-width: 0; height: 56px; border: 1px solid #8a8a8a; padding: 6px; font: 13px/1.4 ui-monospace, monospace; resize: none }
+  /* Wireframe kit: gray only */
+  [data-draft] { border: 1px solid #c8c8c8; font-size: 12px }
+  [data-block] { padding: 14px; border-bottom: 1px dashed #c8c8c8 }
+  [data-draft] h1 { font-size: 22px; line-height: 1.1 } [data-draft] h3 { font-size: 13px }
+  .img { background: #d3d3d3; color: #4a4a4a; display: grid; place-items: center; min-height: 90px; padding: 8px; text-align: center }
+  .cta { display: inline-block; background: #2b2b2b; color: #fff; padding: 6px 12px; margin-top: 8px }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; align-items: center }
+</style>
+</head>
+<body>
+<h2>Pick the drafts, or the parts, that work</h2>
+<p>Write what you would keep or change under each one, then copy your choice into the chat.</p>
+<main id="board">
+
+<article data-draft="1" data-name="Classic" data-why="Safe. For people who already want bread"><section data-block="hero"><h1>Bread baked at night, at your door by seven</h1><span class="cta">Order for tomorrow</span></section><section data-block="proof"><div class="row"><div>Baked 2 am</div><div>Out 5 am</div><div>Door 7 am</div></div></section><section data-block="breads"><div class="row"><div><div class="img" style="min-height:60px">rye</div></div><div><div class="img" style="min-height:60px">white</div></div><div><div class="img" style="min-height:60px">seeded</div></div></div></section><section data-block="close"><h3>Order before 9 pm</h3></section></article>
+<article data-draft="2" data-name="Clock" data-why="The night, hour by hour"><section data-block="time"><h1>02:10. The rye goes in.</h1></section><section data-block="hours"><p>21:00 orders close</p><p>23:30 dough rests</p><p>02:10 oven</p><p>05:00 bikes leave</p><p>07:00 your door</p></section><section data-block="join"><span class="cta">Be in tonight's batch</span></section></article>
+<article data-draft="3" data-name="Order first" data-why="For regulars in a hurry"><section data-block="form"><div class="row"><div><h1>Which bread, which door?</h1></div><div><p>Rye − 1 +</p><p>White − 0 +</p><p>Street</p><span class="cta">Bring it at seven</span></div></div></section><section data-block="facts"><h3>Order before 9 pm</h3></section></article>
+<article data-draft="4" data-name="Poster" data-why="One picture, one word"><section data-block="poster"><h1 style='font-size:64px'>Rye</h1><div class="img" style="min-height:150px">one loaf, cut, very close</div></section><section data-block="action"><span class="cta">Tomorrow at seven</span></section></article>
+<article data-draft="5" data-name="Letter" data-why="Trust the baker first"><section data-block="letter"><h1>I bake while you sleep</h1><p>[needed: the baker's own words]</p></section><section data-block="signature"><div class="row"><div><div class="img" style="min-height:70px">portrait of the baker</div></div><div><p>Name and signature</p></div></div></section><section data-block="reply"><span class="cta">Write to me</span></section></article>
+<article data-draft="6" data-name="Map" data-why="Do you deliver to me?"><section data-block="map"><div class="img" style="min-height:130px">map with tonight's streets</div><h1>Is your street on tonight's route?</h1></section><section data-block="check"><p>Your street</p><span class="cta">Check</span></section><section data-block="streets"><div class="row"><div>North</div><div>Harbour</div><div>Old town</div></div></section></article>
+<article data-draft="7" data-name="Question" data-why="Two kinds of visitor"><section data-block="question"><h1>Who is the bread for?</h1></section><section data-block="answers"><div class="row"><div><h3>My home</h3><span class="cta">One loaf</span></div><div><h3>My café</h3><span class="cta">Twenty loaves</span></div></div></section><section data-block="path"><p>The next screen depends on the answer</p></section></article>
+<article data-draft="8" data-name="Catalog" data-why="Choose by loaf"><section data-block="filters"><h1>Tonight's loaves</h1><div class="row"><div>Dark</div><div>Light</div><div>No nuts</div></div></section><section data-block="grid"><div class="row"><div><div class="img" style="min-height:55px">rye</div></div><div><div class="img" style="min-height:55px">white</div></div></div><br><div class="row"><div><div class="img" style="min-height:55px">seeded</div></div><div><div class="img" style="min-height:55px">rolls</div></div></div></section><section data-block="basket"><p>Basket: 2 loaves <span class="cta">Finish</span></p></section></article>
+<article data-draft="9" data-name="Price first" data-why="For people comparing"><section data-block="plans"><h1>One loaf or every day</h1><div class="row"><div><h3>One</h3>[needed: price]</div><div><h3>Weekdays</h3>[needed: price]</div><div><h3>Daily</h3>[needed: price]</div></div></section><section data-block="compare"><p>What each one includes</p></section><section data-block="questions"><p>Can I pause? Can I change bread?</p></section></article>
+<article data-draft="10" data-name="One screen" data-why="Everything, no scroll"><section data-block="card"><h1>Nightloaf</h1><p>Bread by seven. Order before nine.</p><div class="row"><div><span class="cta">Order</span></div><div><span class="cta">Call</span></div></div><br><p>Address, hours, phone</p></section></article>
+
+</main>
+<div id="bar"><textarea id="out" readonly aria-label="Your choice"></textarea><button id="copy">Copy my choice</button></div>
+<script>
+const cards = [...document.querySelectorAll('[data-draft]')].map(d => {
+  const c = document.createElement('div'); c.className = 'card';
+  d.replaceWith(c);
+  const h = document.createElement('header'), t = document.createElement('h2'), b = document.createElement('button');
+  t.textContent = d.dataset.draft + '. ' + d.dataset.name;
+  b.className = 'pick'; b.textContent = 'Pick'; b.setAttribute('aria-pressed', 'false');
+  const w = document.createElement('p'); w.className = 'why'; w.textContent = d.dataset.why || '';
+  const n = document.createElement('input'); n.placeholder = 'Keep, change, combine…'; n.setAttribute('aria-label', 'Notes on draft ' + d.dataset.draft);
+  h.append(t, b); c.append(h, w, d, n);
+  b.onclick = () => { const on = c.classList.toggle('on'); b.textContent = on ? 'Picked' : 'Pick'; b.setAttribute('aria-pressed', on); write(); };
+  n.oninput = write;
+  return { c, d, n };
+});
+const out = document.getElementById('out'), copy = document.getElementById('copy');
+function write() {
+  const l = cards.filter(x => x.c.classList.contains('on') || x.n.value.trim()).map(x =>
+    'Draft ' + x.d.dataset.draft + ' (' + x.d.dataset.name + ')' + (x.c.classList.contains('on') ? ' picked' : '') + (x.n.value.trim() ? ': ' + x.n.value.trim() : ''));
+  out.value = l.join('\n');
+}
+copy.onclick = async () => {
+  try { await navigator.clipboard.writeText(out.value); copy.textContent = 'Copied'; }
+  catch { out.focus(); out.select(); copy.textContent = 'Press Ctrl+C or Cmd+C'; }
+  setTimeout(() => copy.textContent = 'Copy my choice', 2000);
+};
+</script>
+</body>
+</html>

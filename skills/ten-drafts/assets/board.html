@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten drafts</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { font: 15px/1.45 system-ui, sans-serif; background: #e4e4e4; color: #1a1a1a; padding: 24px 24px 130px }
+  h2 { font-size: 16px } button, input { font: inherit }
+  #board { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; align-items: start; margin-top: 20px }
+  .card { background: #fff; border: 2px solid #c8c8c8; padding: 12px }
+  .card.on { border-color: #1a1a1a }
+  .card header { display: flex; justify-content: space-between; gap: 8px; align-items: center }
+  .card p.why { color: #555; margin: 4px 0 10px }
+  .card input { width: 100%; margin-top: 10px; padding: 8px; border: 1px solid #8a8a8a; background: #fff }
+  .card button, #bar button { padding: 6px 12px; border: 1px solid #1a1a1a; background: #fff; cursor: pointer }
+  .card.on button.pick, #bar button { background: #1a1a1a; color: #fff }
+  :focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px }
+  #bar { position: fixed; inset: auto 0 0 0; background: #fff; border-top: 2px solid #1a1a1a; padding: 12px 24px; display: flex; gap: 12px; align-items: center }
+  #out { flex: 1; min-width: 0; height: 56px; border: 1px solid #8a8a8a; padding: 6px; font: 13px/1.4 ui-monospace, monospace; resize: none }
+  /* Wireframe kit: gray only */
+  [data-draft] { border: 1px solid #c8c8c8; font-size: 12px }
+  [data-block] { padding: 14px; border-bottom: 1px dashed #c8c8c8 }
+  [data-draft] h1 { font-size: 22px; line-height: 1.1 } [data-draft] h3 { font-size: 13px }
+  .img { background: #d3d3d3; color: #4a4a4a; display: grid; place-items: center; min-height: 90px; padding: 8px; text-align: center }
+  .cta { display: inline-block; background: #2b2b2b; color: #fff; padding: 6px 12px; margin-top: 8px }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; align-items: center }
+</style>
+</head>
+<body>
+<h2>Pick the drafts, or the parts, that work</h2>
+<p>Write what you would keep or change under each one, then copy your choice into the chat.</p>
+<main id="board">
+
+  <!-- One article per draft. data-block lists the sections in order. -->
+  <article data-draft="1" data-name="Demo first" data-why="For people who want to try it before reading">
+    <section data-block="demo"><h1>Paste a recipe, get a shopping list</h1><div class="img">the tool, working, with a sample recipe</div><span class="cta">Make my list</span></section>
+    <section data-block="how"><div class="row"><h3>Paste</h3><h3>Check</h3><h3>Shop</h3></div></section>
+    <section data-block="close"><h3>Free for three lists a week</h3></section>
+  </article>
+
+  <article data-draft="2" data-name="Letter" data-why="For people who need to trust the person first">
+    <section data-block="letter"><h1>I got tired of buying cumin twice</h1><p>[needed: the owner's own words]</p></section>
+    <section data-block="portrait"><div class="img">photo of the owner's kitchen</div></section>
+    <section data-block="close"><span class="cta">Write to me</span></section>
+  </article>
+
+</main>
+<div id="bar"><textarea id="out" readonly aria-label="Your choice"></textarea><button id="copy">Copy my choice</button></div>
+<script>
+const cards = [...document.querySelectorAll('[data-draft]')].map(d => {
+  const c = document.createElement('div'); c.className = 'card';
+  d.replaceWith(c);
+  const h = document.createElement('header'), t = document.createElement('h2'), b = document.createElement('button');
+  t.textContent = d.dataset.draft + '. ' + d.dataset.name;
+  b.className = 'pick'; b.textContent = 'Pick'; b.setAttribute('aria-pressed', 'false');
+  const w = document.createElement('p'); w.className = 'why'; w.textContent = d.dataset.why || '';
+  const n = document.createElement('input'); n.placeholder = 'Keep, change, combine…'; n.setAttribute('aria-label', 'Notes on draft ' + d.dataset.draft);
+  h.append(t, b); c.append(h, w, d, n);
+  b.onclick = () => { const on = c.classList.toggle('on'); b.textContent = on ? 'Picked' : 'Pick'; b.setAttribute('aria-pressed', on); write(); };
+  n.oninput = write;
+  return { c, d, n };
+});
+const out = document.getElementById('out'), copy = document.getElementById('copy');
+function write() {
+  const l = cards.filter(x => x.c.classList.contains('on') || x.n.value.trim()).map(x =>
+    'Draft ' + x.d.dataset.draft + ' (' + x.d.dataset.name + ')' + (x.c.classList.contains('on') ? ' picked' : '') + (x.n.value.trim() ? ': ' + x.n.value.trim() : ''));
+  out.value = l.join('\n');
+}
+copy.onclick = async () => {
+  try { await navigator.clipboard.writeText(out.value); copy.textContent = 'Copied'; }
+  catch { out.focus(); out.select(); copy.textContent = 'Press Ctrl+C or Cmd+C'; }
+  setTimeout(() => copy.textContent = 'Copy my choice', 2000);
+};
+</script>
+</body>
+</html>

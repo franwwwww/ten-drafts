@@ -1,0 +1,18 @@
+{
+  "name": "ten-drafts",
+  "version": "1.0.0",
+  "description": "Claude skill that designs websites in four steps: ten gray wireframes with different structures, a choice you can mix, then style, then the build. Includes a board to pick from and a checker.",
+  "author": {
+    "name": "franwwwww"
+  },
+  "homepage": "https://github.com/franwwwww/ten-drafts",
+  "repository": "https://github.com/franwwwww/ten-drafts",
+  "license": "MIT",
+  "keywords": [
+    "claude-skills",
+    "agent-skills",
+    "web-design",
+    "wireframe",
+    "landing-page"
+  ]
+}
